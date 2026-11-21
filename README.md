@@ -1,10 +1,17 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attention-index-hero-en-dark.webp">
+  <img src="docs/assets/dsh-attention-index-hero-en-light.webp" width="100%" alt="dsh-attention-index: the public evidence registry — 42 plugin rows, 41 E0 unrated, 1 E2 provisional, 0 positive measured — every grade is shown with its rule and no row holds a quality slot">
+</picture>
+
 # 🏆 dsh-score
 
 **Public evidence for DeepSeek Harness plugins — and an explicit rule for who gets community attention.**
 
 *Prior is discovery. A quality claim needs a paired result, a grade, and an independent path.*
+
+[简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-attention-index/ci.yml?branch=main&label=CI)](https://github.com/PerryLink/dsh-attention-index/actions)
 [![Pages](https://img.shields.io/badge/evidence-live-2f855a)](https://perrylink.github.io/dsh-attention-index/)
@@ -12,8 +19,6 @@
 [![GitCode](https://img.shields.io/badge/GitCode-mirror-2f6feb)](https://gitcode.com/PerryLink/dsh-attention-index)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
-
-[English](README.md) · [简体中文](README-zh.md)
 
 ```sh
 # public evidence (this repo)
@@ -27,12 +32,6 @@ dsh plugin --profile web add dsh-community-bench
 
 ---
 
-<img src="docs/assets/dsh-score-hero.png" width="100%" alt="dsh-score: public evidence, E0 unrated, E2 provisional, no quality #1" />
-
-<img src="docs/assets/dsh-score-demo.gif" width="100%" alt="Animated dsh-score demo: prior is discovery, not a quality claim" />
-
-*The same rule, animated.*
-
 ## Why this exists
 
 Plugin discovery is not a popularity contest, and a download count is not a
@@ -44,6 +43,13 @@ task-outcome claim. `dsh-score` separates four things that used to be mixed:
 4. **Attention** — only a positive, adequately powered result gets a quality slot.
 
 At v0.1 the answer is deliberately uncomfortable: **there is no quality #1**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attention-index-flow-v5-dark.svg">
+  <img src="docs/assets/dsh-attention-index-flow-v5-light.svg" width="100%" alt="dsh-attention-index structure: a task pack and paired with/without runs become signed arm results; ingest re-checks the signature, the fixture hash and duplicates; the Newcombe interval and the SOE/GOE gates yield E0/E1 unranked, E2 provisional and E3+ positive; the public artifacts are the registry, the signed api/v1 snapshot and the per-plugin badges, and no prior-only row can hold a quality slot">
+</picture>
+
+*Structure: ingest → grade → publish; `evidenceGrade` and `qualitySlot` are the two outputs, and only a positive, reviewed E3+ result can hold a slot. The token labels inside the diagram are the real file and field names, so the same picture serves all five languages.*
 
 ## Current state
 
@@ -113,6 +119,14 @@ node --test test/*.test.mjs
 # 3. Preview the site
 python3 -m http.server 8765 --directory site
 ```
+
+## Evaluation
+
+![dsh-attention-index evaluation: a real run of the repository's own checks — invariants ok with 42 rows and 41 unrated, conformance ok with the api sha256, and the 38-test suite passing](docs/assets/dsh-attention-index-demo.gif)
+
+*Animated: three real commands in this checkout on 2026-11-21 — `check-invariants`, the conformance suite and `node --test`. No network and no UI capture: the artifacts are checked, not asserted.*
+
+**38 tests across 11 files**, all passing: the GOE/E2 gates, signed-result verification, the Newcombe interval, FDR and the paired bootstrap, contribution receipts and the conformance suite. `node scripts/check-invariants.mjs` re-reads the published artifacts on every run; `node scripts/conformance.mjs` re-checks the api hash, the pre-registration and the deployed copies. Neither command mutates the repository.
 
 ## The pipeline
 

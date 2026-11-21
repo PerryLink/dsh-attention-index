@@ -1,21 +1,27 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attention-index-hero-zh-dark.webp">
+  <img src="docs/assets/dsh-attention-index-hero-zh-light.webp" width="100%" alt="dsh-attention-index 配图：公共证据 registry —— 42 行插件，41 行 E0 未评级，1 行 E2 暂定，0 行 positive measured；每个等级都标出判据，没有任何行占据质量槽位">
+</picture>
+
 # 🏆 dsh-score
 
 **DeepSeek Harness 插件的公共证据层 —— 以及一条明确的社区注意力分配规则。**
 
 *先验只是发现信号。质量声明需要成对结果、证据等级和独立路径。*
 
+[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-attention-index/ci.yml?branch=main&label=CI)](https://github.com/PerryLink/dsh-attention-index/actions)
 [![Pages](https://img.shields.io/badge/evidence-live-2f855a)](https://perrylink.github.io/dsh-attention-index/)
 [![API](https://img.shields.io/badge/API-v1-2f6feb)](https://perrylink.github.io/dsh-attention-index/api/v1/index.json)
 [![GitCode](https://img.shields.io/badge/GitCode-mirror-2f6feb)](https://gitcode.com/PerryLink/dsh-attention-index)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-
-[English](README.md) · [简体中文](README-zh.md)
+[![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 ```sh
-# 公共证据
+# 公共证据（本仓库）
 open https://perrylink.github.io/dsh-attention-index/
 
 # 应用内消费端
@@ -26,20 +32,23 @@ dsh plugin --profile web add dsh-community-bench
 
 ---
 
-<img src="docs/assets/dsh-score-hero.png" width="100%" alt="dsh-score：公共证据，E0 未评级，E2 暂定，没有质量 #1" />
-
-<img src="docs/assets/dsh-score-demo.gif" width="100%" alt="dsh-score 动图：先验只是发现信号，不是质量声明" />
-
 ## 为什么做这个
 
 插件发现不该是热度比赛，下载量也不是任务效果。`dsh-score` 把四件事拆开：
 
-1. **发现** —— 插件是否维护、是否可见；
-2. **证据** —— 是否在同一任务上做过 with/without 成对运行；
-3. **等级** —— 证据强度是 E0–E5 的哪一级；
+1. **发现** —— 插件是否维护、是否可见？
+2. **证据** —— 是否在同一任务上做过 with/without 成对运行？
+3. **等级** —— 证据强度是 E0–E5 的哪一级？
 4. **注意力** —— 只有 positive、样本足够的实测结果才进质量槽位。
 
 v0.1 的答案很直接：**没有质量 #1**。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-attention-index-flow-v5-dark.svg">
+  <img src="docs/assets/dsh-attention-index-flow-v5-light.svg" width="100%" alt="dsh-attention-index 结构图：pilot 任务包与 with/without 成对运行生成签名 arm 结果；严格 ingest 复核签名、fixture hash 与重复项；Newcombe 区间与 SOE/GOE 门槛给出 E0/E1 无排名、E2 暂定、E3+ positive；公共产物是 registry、带签名的 api/v1 快照与逐插件徽章，prior-only 行永远不能占质量槽位">
+</picture>
+
+*结构：接入 → 评级 → 发布；`evidenceGrade` 与 `qualitySlot` 是两条输出，只有 positive 且经过 review 的 E3+ 结果才占槽位。图内只有真实的文件与字段名，五语共用同一张结构图。*
 
 ## 当前状态
 
@@ -55,11 +64,11 @@ v0.1 的答案很直接：**没有质量 #1**。
 | 质量 #1 | **无** |
 | 公开贡献 | **0** |
 
-首轮 pilot 是 `dsh-memento@0.5.27`，5 个 memory 任务 × 3 runs/arm。两组都通过全部任务，因此是 **null result**；由于任务包未 review、runner 是 operator-owned、sandbox 只做了文件系统隔离，结果被压在 **E2**。`rank` 为 `null`，`top3` 为空。
+首轮 pilot 是 `dsh-memento@0.5.27`，5 个 memory 任务 × 3 runs/arm。两组都通过全部任务，因此是 **null result**；由于任务包未 review、runner 是 operator-owned、sandbox 只做了网络隔离而没做 seccomp 加固，结果被压在 **E2**。`rank` 为 `null`，`top3` 为空。
 
 ## 等级含义
 
-<img src="docs/assets/dsh-score-grades.png" width="100%" alt="dsh-score 等级：E0 未评级、E1 已筛选、E2 暂定、E3 实测、E4 复现、E5 审计" />
+<img src="docs/assets/dsh-score-grades.png" width="100%" alt="dsh-score 等级阶梯：E0 未评级、E1 已筛选、E2 暂定、E3 实测、E4 复现、E5 审计" />
 
 | 等级 | 含义 | 质量槽位？ |
 |---|---|---|
@@ -70,7 +79,7 @@ v0.1 的答案很直接：**没有质量 #1**。
 | **E4** | 复现 —— ≥2 个独立 runner，方向一致 | 是 |
 | **E5** | 审计 —— 独立审计 + 预注册 | 是 |
 
-**硬闸门：** 任务包未 review，或 sandbox 只是部分隔离，最高 E2；E5 必须在 [`data/audits/index.json`](data/audits/index.json) 有独立审计。prior-only 行永远不能拿质量 rank，也不能购买槽位。
+**硬闸门：** 任务包未 review，或 sandbox 只是部分隔离，最高 E2；E5 必须在 [`data/audits/index.json`](data/audits/index.json) 有独立审计。prior-only 行永远不能获得质量排名，也不能购买槽位。
 
 完整模型：[docs/SOE-GOE.md](docs/SOE-GOE.md) · [SCORING.md](SCORING.md)。
 
@@ -78,11 +87,12 @@ v0.1 的答案很直接：**没有质量 #1**。
 
 | 产物 | 用途 |
 |---|---|
-| [证据站](https://perrylink.github.io/dsh-attention-index/) | 人类可读视图；E0/未评级是显式状态 |
+| [证据站](https://perrylink.github.io/dsh-attention-index/) | 人类可读视图；E0/未评级是显式状态，不隐藏 |
 | [`data/registry.json`](data/registry.json) | 唯一机器可读 registry |
 | [`api/v1/registry.json`](api/v1/registry.json) | 版本化快照 + `etag` |
 | [`integrations/market/signals.json`](integrations/market/signals.json) | 市场装饰 sidecar；不是排序输入 |
 | [`badges/index.json`](badges/index.json) | 每个插件的徽章；未评级显式标注 |
+| [`integrations/dsh-recommend/bench-feed.json`](integrations/dsh-recommend/bench-feed.json) | `dsh-recommend` 的 sidecar |
 | [`data/results/`](data/results) | 30 条签名 arm 结果（15 对；只有哈希，没有会话原文） |
 
 ```sh
@@ -92,12 +102,25 @@ curl https://perrylink.github.io/dsh-attention-index/api/v1/registry.json
 ## 快速开始
 
 ```sh
+# 1. 确定性重算 registry
 node scripts/aggregate.mjs --today 2026-10-18
+
+# 2. 契约检查
 node scripts/check-invariants.mjs
 node scripts/conformance.mjs
 node --test test/*.test.mjs
+
+# 3. 预览站点
 python3 -m http.server 8765 --directory site
 ```
+
+## 评测
+
+![dsh-attention-index 评测：本仓库自有检查的真实运行 —— invariants ok（42 行、41 行未评级）、conformance ok（api sha256）、38 个测试全部通过](docs/assets/dsh-attention-index-demo.gif)
+
+*动图是本 checkout 里三条真实命令的 2026-11-21 回放 —— `check-invariants`、conformance 与 `node --test`。不联网、不截 UI：检查的是产物本身，不是断言。*
+
+**11 个文件、38 个测试**全部通过：GOE/E2 门槛、签名结果校验、Newcombe 区间、FDR 与成对 bootstrap、贡献回执与 conformance。`node scripts/check-invariants.mjs` 每次都重读已发布产物；`node scripts/conformance.mjs` 重新核对 api 哈希、预注册与已部署副本。两条命令都不修改仓库。
 
 ## 管线
 
@@ -118,22 +141,22 @@ pilot 任务包（未 review）
 
 ## 还没做
 
-- **完整** sandbox（egress allowlist + seccomp）；当前 `bwrap-fs` 只是部分隔离。
-- 任务 review 和独立 runner，才能到 E3+。
-- FDR/bootstrap/holdout、版本绑定、token 计量。
-- 签名快照历史、第三方市场 pilot。
-- E5 独立审计 —— 只有自审，自审不算 E5。
-- 仓库改名 `dsh-score-index`；URL 暂时保持稳定。
+- **seccomp/cgroup 加固**的 sandbox；当前 `bwrap-net` 有 FS/PID/网络隔离和 DeepSeek-only egress 代理，但没有 seccomp。
+- E3+ 需要的任务 review 与**独立 runner**。
+- FDR/bootstrap 已实现但未接线；holdout、版本绑定与 token 计量仍待做。
+- 签名快照历史与第三方市场 pilot。
+- E5（独立审计）—— 已发布的是自审，自审不算 E5。
+- 仓库改名为 `dsh-score-index`；URL 有意保持稳定。
 
-不伪造结果。不给先验 #1。不卖排名。
+不伪造结果。不给 prior-only #1。不卖排名。
 
 ## DSH 插件家族
 
 | 项目 | 角色 |
 |---|---|
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 本地按需先验检查器（五维） |
+| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 本地按需求先验检查器（五维） |
 | **dsh-score index**（本仓库） | 公共、版本绑定的证据层 |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 应用内消费端；只读公共 registry，不在本地算分 |
+| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 应用内消费端：只读公共 registry，不在本地算分 |
 | **[dsh-kit](https://github.com/PerryLink/dsh-kit)** | 家族一键安装包 |
 | **[PerryLink](https://github.com/PerryLink)** | 40+ Apache-2.0 DSH 插件 |
 
@@ -143,4 +166,4 @@ pilot 任务包（未 review）
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. 见 [LICENSE](LICENSE)。
