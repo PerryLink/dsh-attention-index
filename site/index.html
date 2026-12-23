@@ -19,9 +19,11 @@
         <a href="#contributors">贡献者</a>
         <a href="#how">评分方法</a>
         <a href="#contribute">参与</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓 Theme</button>
       </nav>
     </div>
   </header>
+  <script>(function(){var k='dsh-attention-index-theme',r=document.documentElement,b=document.getElementById('theme-toggle');var sys=function(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';};function apply(m){if(m==='dark'||m==='light')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme');var cur=r.getAttribute('data-theme')||sys();b.textContent=cur==='dark'?'☀️ Light':'🌙 Dark';}try{apply(localStorage.getItem(k));}catch(e){apply(null);}b.addEventListener('click',function(){var cur=r.getAttribute('data-theme')||sys();var next=cur==='dark'?'light':'dark';try{localStorage.setItem(k,next);}catch(e){}apply(next);});})();</script>
 
   <main id="top" class="wrap">
     <section class="hero">
