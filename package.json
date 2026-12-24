@@ -1,6 +1,6 @@
 {
   "name": "dsh-score-index",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Public evidence and scores for DeepSeek Harness plugins (prior-only v0.1).",
