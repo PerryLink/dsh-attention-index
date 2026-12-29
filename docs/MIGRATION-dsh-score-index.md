@@ -39,7 +39,7 @@ ids (`dsh-attention/registry/v1`) or the plugin package names in the same step.
      `docs/*` links.
    - `community-bench-plugin/scripts/build.mjs`:
      `BENCH_SITE_URL`, `BENCH_REGISTRY_URL`; its READMEs and snapshot source.
-   - `research/dsh-kit/scripts/check-parity.mjs` `RESOURCES` (if the repo name
+   - `research/perrylink-dsh-kit/scripts/check-parity.mjs` `RESOURCES` (if the repo name
      changes) and the family-table link.
    - `research/dsh-catalog` only if it references this repo.
 5. **Regenerate and verify**:

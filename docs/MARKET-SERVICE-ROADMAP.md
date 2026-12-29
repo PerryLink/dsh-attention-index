@@ -346,7 +346,7 @@ Before building anything:
   where the source is missing; label operator-owned rows; publish a COI register.
 - **Neutrality reset.** Verification is 0 unless ≥2 independent certifiers; seed
   at least 60% external plugins from 1024Store / dsh-market / dshfind / awesome,
-  **not** from `dsh-catalog` or `dsh-kit` (both are family artifacts); PerryLink
+  **not** from `dsh-catalog` or `perrylink-dsh-kit` (both are family artifacts); PerryLink
   share ≤25%; the first measured result comes from an external runner. A family
   benchmark cannot become a market reference.
 - **Fix the consumer/site XSS.** https-only repo allowlist, URL-scheme validation,

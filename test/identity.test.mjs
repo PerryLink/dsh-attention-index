@@ -6,7 +6,7 @@ test('GitHub URL, owner/repo and github: prefix canonicalize', () => {
   assert.equal(githubFullName('https://github.com/PerryLink/dsh-score'), 'perrylink/dsh-score')
   assert.equal(githubFullName('github:PerryLink/dsh-memento.git'), 'perrylink/dsh-memento')
   assert.equal(githubFullName('PerryLink/dsh-kit'), 'perrylink/dsh-kit')
-  assert.equal(githubFullName('dsh-kit'), null)
+  assert.equal(githubFullName('perrylink-dsh-kit'), null)
 })
 
 test('canonical id prefers the repository full name', () => {

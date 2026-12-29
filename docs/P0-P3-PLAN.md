@@ -81,10 +81,10 @@ is ready; the measured result is still blocked by the key/sandbox gate.
 |---|---|
 | GitHub `dsh-attention-index` | `main` latest; P0 registry + P1–P3 pilot/API/signals live; CI and Pages green |
 | GitHub Pages | live at <https://perrylink.github.io/dsh-attention-index/>; 41 E0 + 1 E2 provisional; 0 positive; prior top badges 404 |
-| GitHub `perrylink` / `dsh-kit` / `dsh-score` | pushed brand/docs commits |
+| GitHub `perrylink` / `perrylink-dsh-kit` / `dsh-score` | pushed brand/docs commits |
 | GitHub release | `dsh-community-bench v0.2.5` published |
 | npm | `dsh-community-bench@0.2.5` live, `latest`, with provenance |
-| Gitee | **not mirrored** for `dsh-attention-index` / `dsh-community-bench`; badges removed. `dsh-score`/`dsh-kit` mirrors exist. |
+| Gitee | **not mirrored** for `dsh-attention-index` / `dsh-community-bench`; badges removed. `dsh-score`/`perrylink-dsh-kit` mirrors exist. |
 | GitCode | `dsh-attention-index` at `82911a2` (slightly behind); overall sync fails on 4 unrelated divergent mirrors |
 | P1–P3 artifacts | 24 pilot tasks, 30 signed bwrap-net results, **1 E2 / 41 E0 / 0 positive**, API/signals, matcher/recommender, audit gate, conformance |
 | Repo rename `dsh-score-index` | **not executed**; migration runbook ready, URLs intentionally kept stable until the redirect/mirror/patch release is coordinated |
