@@ -18,7 +18,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const failures = []
 
 function run(script, args = []) {
-  const result = spawnSync(process.execPath, [join(ROOT, 'scripts', script), ...args], { cwd: ROOT, encoding: 'utf8' })
+  const result = spawnSync(process.execPath, [join(ROOT, 'scripts', script), ...args], { cwd: ROOT, encoding: 'utf8', windowsHide: true })
   if (result.status !== 0) failures.push(`${script} failed: ${(result.stderr || result.stdout).trim().split('\n').slice(-3).join(' | ')}`)
   return result
 }
